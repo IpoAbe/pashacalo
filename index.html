@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>パシャカロ</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -19,6 +19,8 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Helvetica Neue",sans-serif;font-size:15px;letter-spacing:.01em;font-feature-settings:"palt"}
 body{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+/* 画面の拡大・縮小を止める（ダブルタップ・ピンチ）。写真の拡大表示 #lb は自前の処理で拡大する */
+html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 header{padding:calc(14px + env(safe-area-inset-top)) 22px 4px}
 .brand{font-size:13px;letter-spacing:.28em;color:var(--sub);font-weight:500}
 .brand i{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:8px;vertical-align:1px}
@@ -617,6 +619,12 @@ function partyAudio() {
   return PARTY_AC;
 }
 document.addEventListener('touchend', function () { partyAudio(); }, { once: true, passive: true });
+/* 画面の拡大・縮小を止める（iPhoneのSafari／ホーム画面アプリ）。写真の拡大表示はタッチ処理で自前に拡大するので影響しない */
+(function () {
+  function stop(e) { e.preventDefault(); }
+  ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (t) { document.addEventListener(t, stop, { passive: false }); });
+  document.addEventListener('touchmove', function (e) { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+})();
 document.addEventListener('click', function () { partyAudio(); }, { once: true });
 function partySound() {
   var ac = partyAudio(); if (!ac || ac.state !== 'running') return;
