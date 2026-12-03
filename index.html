@@ -307,7 +307,9 @@ header:has(.sdeco) .gbar{max-width:min(300px,calc(100% - 116px))}
 .sdeco .sm{height:48px}
 .sdeco .sw{transform-origin:50% 100%;animation:sdwob 3.2s ease-in-out infinite alternate}
 .sdeco .em{font-size:40px;line-height:60px}
-.sdeco .cap{font-size:10px;letter-spacing:.12em;color:var(--accent);margin-top:1px;white-space:nowrap;font-weight:600}
+.sdeco .cap{font-size:10px;letter-spacing:.12em;color:var(--accent);margin-top:1px;white-space:nowrap;font-weight:600;text-align:center;line-height:1.35}
+html[data-event=bd] .sdeco .cap{letter-spacing:.04em}
+#fx.up i>b{height:calc(var(--s) * 1.5)}
 @keyframes sdin{from{opacity:0;transform:translateY(-8px) scale(.9)}to{opacity:1;transform:none}}
 @keyframes sdwob{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
 #fx{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
@@ -330,7 +332,7 @@ header:has(.sdeco) .gbar{max-width:min(300px,calc(100% - 116px))}
   var season = m === 12 || m <= 2 ? 'winter' : m <= 5 ? 'spring' : m <= 8 ? 'summer' : 'autumn';
   /* [開始, 終了, id, 絵文字, 表示名]。クリスマスとお正月は配色も変える */
   var EV = [['12-24', '12-25', 'christmas', '', 'Merry Christmas'], ['12-31', '12-31', 'omisoka', '🔔', '大晦日'], ['01-01', '01-03', 'newyear', '', '謹賀新年'],
-    ['02-03', '02-03', 'setsubun', '👹', '節分'], ['02-14', '02-14', 'valentine', '🍫', 'バレンタイン'], ['03-03', '03-03', 'hina', '🎎', 'ひなまつり'],
+    ['02-03', '02-03', 'setsubun', '👹', '節分'], ['02-14', '02-14', 'valentine', '🍫', 'バレンタイン'], ['03-03', '03-03', 'hina', '🎎', 'ひなまつり'], ['03-12', '03-12', 'bd', '', 'カズさん<br>お誕生日おめでとう'], ['03-15', '03-15', 'bd', '', 'みなみさん<br>お誕生日おめでとう'],
     ['05-05', '05-05', 'kodomo', '🎏', 'こどもの日'], ['07-07', '07-07', 'tanabata', '🎋', '七夕'], ['10-31', '10-31', 'halloween', '🎃', 'ハロウィン']];
   var ev = EV.filter(function (e) { return md >= e[0] && md <= e[1]; })[0];
   var r = document.documentElement;
@@ -342,6 +344,7 @@ header:has(.sdeco) .gbar{max-width:min(300px,calc(100% - 116px))}
     spring: ['#CF4F7A', '#F3B3C6', '#ffffff', '#FBD9E3', '#9BCB7A', '#FFE08A', '#1b2430'],
     summer: ['#148C9C', '#86D3D9', '#ffffff', '#FFD25A', '#F28B6B', '#5BB0F0', '#1b2430'],
     autumn: ['#E8691A', '#F7B27A', '#FFD25A', '#F38BA0', '#6CB4EE', '#1f1d1b', '#fff3c4'],
+    bd: ['#CF4F7A', '#F3B3C6', '#F2C14E', '#6CB4EE', '#9BCB7A', '#ffffff', '#F28B6B'],
     christmas: ['#2E7D5B', '#D24B4B', '#F2C14E', '#ffffff', '#93C9AA', '#E88A8A'],
     newyear: ['#B3862C', '#D9503F', '#F2D48A', '#ffffff', '#1b2430']
   };
@@ -376,12 +379,20 @@ header:has(.sdeco) .gbar{max-width:min(300px,calc(100% - 116px))}
   var AUTUMN = '<svg viewBox="0 0 60 60"><g transform="translate(4 2) scale(1.9) rotate(-12 12 12)"><path d="' + MAPLE + '" fill="#D9541E"/></g><g transform="translate(30 26) scale(1.15) rotate(20 12 12)"><path d="' + MAPLE + '" fill="#EDA23A"/></g></svg>';
   var HINODE = '<svg viewBox="0 0 70 56"><circle cx="50" cy="18" r="11" fill="#D9503F"/><polygon points="0,54 24,20 32,22 40,18 70,54" fill="#5B7FB5"/><polygon points="24,20 32,22 40,18 46,26 40,24 33,28 26,24 18,28" fill="#fff"/>' +
     '<path d="M0 54h70" stroke="#B3862C" stroke-width="2"/></svg>';
+  var CAKE = '<svg viewBox="0 0 60 66"><ellipse cx="30" cy="63" rx="24" ry="2.6" fill="rgba(120,60,80,.14)"/>' +
+    '<rect x="27" y="6" width="2.6" height="11" rx="1.2" fill="#6CB4EE"/><rect x="33" y="8" width="2.6" height="9" rx="1.2" fill="#F2C14E"/>' +
+    '<path d="M28.3 1.5q2.4 3 0 4.6q-2.4-1.6 0-4.6zM34.3 3.5q2.4 3 0 4.6q-2.4-1.6 0-4.6z" fill="#F5A623"/>' +
+    '<rect x="12" y="17" width="36" height="16" rx="4" fill="#fff" stroke="#F3C6D3" stroke-width="1.2"/><path d="M12 22q4.5 5 9 0t9 0t9 0t9 0" stroke="#F3B3C6" stroke-width="3" fill="none"/>' +
+    '<circle cx="20" cy="15.5" r="3" fill="#D9364E"/><circle cx="40" cy="15.5" r="3" fill="#D9364E"/>' +
+    '<rect x="6" y="33" width="48" height="27" rx="5" fill="#FBE3EA" stroke="#F3C6D3" stroke-width="1.2"/><path d="M6 39q6 6 12 0t12 0t12 0t12 0" stroke="#fff" stroke-width="3.4" fill="none"/>' +
+    '<rect x="6" y="50" width="48" height="4" fill="#F3B3C6"/><circle cx="16" cy="45" r="1.6" fill="#F2C14E"/><circle cx="30" cy="46" r="1.6" fill="#6CB4EE"/><circle cx="44" cy="45" r="1.6" fill="#9BCB7A"/></svg>';
   var STAR = '<svg viewBox="0 0 20 20"><path d="M10 0l2.4 7.6L20 10l-7.6 2.4L10 20l-2.4-7.6L0 10l7.6-2.4z" fill="#F2C14E"/></svg>';
 
   window.themeDeco = function () {
     var ic, cap = '';
     if (ev && ev[2] === 'christmas') { ic = TREE + '<span class="sm">' + SNOWMAN + '</span>'; cap = ev[4]; }
     else if (ev && ev[2] === 'newyear') { ic = HINODE; cap = ev[4]; }
+    else if (ev && ev[2] === 'bd') { ic = CAKE; cap = ev[4]; }
     else if (ev) { ic = '<span class="em">' + ev[3] + '</span>'; cap = ev[4]; }
     else ic = { winter: SNOWMAN, spring: SAKURA, summer: SUNFLOWER, autumn: AUTUMN }[season];
     return '<div class="sdeco" aria-hidden="true"><div class="ic">' + ic + '</div>' + (cap ? '<div class="cap">' + cap + '</div>' : '') + '</div>';
@@ -389,7 +400,8 @@ header:has(.sdeco) .gbar{max-width:min(300px,calc(100% - 116px))}
 
   /* ---- 背景に降るもの（冬の雪はCSSで別に降らせている） ---- */
   function shapes() {
-    var k = ev && (ev[2] === 'christmas' || ev[2] === 'newyear') ? ev[2] : season;
+    var k = ev && (ev[2] === 'christmas' || ev[2] === 'newyear' || ev[2] === 'bd') ? ev[2] : season;
+    if (k === 'bd') return { n: 9, up: 1, list: ['#F28BA8', '#6CB4EE', '#F2C14E', '#9BCB7A', '#C79BE8'].map(function (c) { return '<svg viewBox="0 0 20 30"><path d="M10 21v8" stroke="#b9a9a0" stroke-width=".8"/><ellipse cx="10" cy="10.5" rx="8" ry="10" fill="' + c + '"/><path d="M8.6 20.3h2.8L10 22z" fill="' + c + '"/><ellipse cx="7" cy="6.5" rx="2" ry="3" fill="#fff" opacity=".45"/></svg>'; }) };
     if (k === 'spring') return { n: 12, list: ['#F7BFD0', '#F3A9C0', '#FAD3DF'].map(function (c) { return '<svg viewBox="6 2 28 20"><path d="M20 20C13 13 14 5 18 3L20 5.6 22 3C26 5 27 13 20 20z" fill="' + c + '"/></svg>'; }) };
     if (k === 'autumn') return { n: 10, list: ['#D9651E', '#E8913A', '#C2471F', '#E9B44C'].map(function (c) { return '<svg viewBox="0 0 24 24"><path d="' + MAPLE + '" fill="' + c + '" opacity=".85"/></svg>'; }) };
     if (k === 'summer') return { n: 9, up: 1, list: ['<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.5" fill="rgba(255,255,255,.35)" stroke="rgba(20,140,156,.35)" stroke-width="1.2"/><circle cx="7" cy="7" r="2" fill="#fff"/></svg>'] };
