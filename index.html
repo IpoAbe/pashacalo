@@ -1342,7 +1342,7 @@ function barChart(days, goal) {
   var bw = W / days.length, ph = H - top - bot, s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="margin-top:16px">';
   days.forEach(function (d, i) {
     var h = nt(d) / max * ph, over = goal && nt(d) > goal;
-    s += '<rect class="bc" style="animation-delay:' + (0.2 + i * Math.min(0.05, 0.9 / days.length)).toFixed(3) + 's" x="' + (i * bw + bw * 0.2) + '" y="' + (top + ph - h) + '" width="' + (bw * 0.6) + '" height="' + h + '" rx="' + Math.min(4, bw * 0.3) + '" style="fill:' + (over ? 'var(--over)' : 'var(--accent)') + '" opacity="' + (d.v ? 1 : 0) + '"/>';
+    s += '<rect class="bc" style="fill:' + (over ? 'var(--over)' : 'var(--accent)') + ';animation-delay:' + (0.2 + i * Math.min(0.05, 0.9 / days.length)).toFixed(3) + 's" x="' + (i * bw + bw * 0.2) + '" y="' + (top + ph - h) + '" width="' + (bw * 0.6) + '" height="' + h + '" rx="' + Math.min(4, bw * 0.3) + '" opacity="' + (d.v ? 1 : 0) + '"/>';
     s += '<rect data-bd="' + d.d + '" x="' + (i * bw) + '" y="0" width="' + bw + '" height="' + H + '" fill="transparent" style="cursor:pointer"/>';
     if (days.length <= 14 || i % Math.max(5, Math.ceil(days.length / 7)) === 0) s += '<text x="' + (i * bw + bw / 2) + '" y="' + (H - 6) + '" font-size="9" text-anchor="middle" fill="#7d8796">' + parseDate(d.d).getDate() + '</text>';
   });
@@ -1428,7 +1428,7 @@ function lineChart(ws, tgt) {
   var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" style="margin-top:16px">';
   if (tgt != null) s += '<line x1="' + p + '" x2="' + W + '" y1="' + yOf(tgt) + '" y2="' + yOf(tgt) + '" stroke="#1b2430" stroke-dasharray="2 4"/><text x="' + W + '" y="' + (yOf(tgt) - 4) + '" font-size="9" text-anchor="end" fill="#1b2430">目標 ' + tgt + '</text>';
   s += '<polyline class="lc" pathLength="1" fill="none" style="stroke:var(--accent)" stroke-width="1.8" stroke-linejoin="round" points="' + pts.map(function (q) { return q.join(','); }).join(' ') + '"/>';
-  pts.forEach(function (q, i) { s += '<circle class="lp" style="animation-delay:' + (0.15 + 1.3 * (i + 1) / pts.length).toFixed(2) + 's" cx="' + q[0] + '" cy="' + q[1] + '" r="3" fill="#fff" style="stroke:var(--accent)" stroke-width="1.6"/>'; });
+  pts.forEach(function (q, i) { s += '<circle class="lp" style="stroke:var(--accent);animation-delay:' + (0.15 + 1.3 * (i + 1) / pts.length).toFixed(2) + 's" cx="' + q[0] + '" cy="' + q[1] + '" r="3" fill="#fff" stroke-width="1.6"/>'; });
   s += '<text x="2" y="14" font-size="9" fill="#7d8796">' + r1(mx) + '</text><text x="2" y="' + (H - 24) + '" font-size="9" fill="#7d8796">' + r1(mn) + '</text>';
   s += '<text x="' + p + '" y="' + (H - 6) + '" font-size="9" fill="#7d8796">' + dlabel(ws[0].date).split('（')[0] + '</text><text x="' + (W - 4) + '" y="' + (H - 6) + '" font-size="9" text-anchor="end" fill="#7d8796">' + dlabel(ws[ws.length - 1].date).split('（')[0] + '</text>';
   return s + '</svg>';
