@@ -880,6 +880,14 @@ function horror() {
   wrap.addEventListener('click', done);
   setTimeout(done, 6600);
 }
+/* テスト用：URLに ?test=horror（または ?test=party）を付けると、画面をタップするたびに演出を再生（判定・1日1回の記録には触らない） */
+(function () {
+  var m = /[?&]test=(horror|party)/.exec(location.search); if (!m) return;
+  document.addEventListener('click', function () {
+    if ($('#horror') || $('#party')) return;
+    partyAudio(); setTimeout(m[1] === 'horror' ? horror : party, 80);
+  });
+})();
 function checkParty() {
   if (!isMine() || S.date !== S.today || S.tab !== 'day') return;
   var goal = +user(S.me).kcal || 0; if (!goal) return;
