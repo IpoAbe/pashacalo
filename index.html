@@ -901,8 +901,9 @@ function checkParty() {
     else {
       if (!yd.meals.length) return;
       var net = sum(yd.meals).kcal - (yd.exs || []).reduce(function (a, x) { return a + (+x.kcal || 0); }, 0);
-      if (net > goal) return;
-      fx = party;
+      if (net > goal + 300) fx = horror; // 2026-12-13 安部さん：目標を300kcal超えた日もホラー
+      else if (net > goal) return;
+      else fx = party;
     }
     setTimeout(function () {
       if (!isMine() || S.date !== today || S.tab !== 'day' || !$('#main .hero')) return;
